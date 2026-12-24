@@ -2,7 +2,7 @@
 
 # <img src="assets/icons/bolt.svg" width="34" align="absmiddle" alt=""/> FPS BOOST STU
 
-### Glass-style FPS booster interface for **Rob Run**
+### FPS Boost for Rob Run: free FPS booster and game optimizer for Windows
 
 <p>
   <img src="https://img.shields.io/badge/.NET-8.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt=".NET 8"/>
@@ -31,7 +31,7 @@
 
 ## <img src="assets/icons/info.svg" width="26" align="absmiddle" alt=""/> About
 
-**FPS BOOST STU** is a Windows FPS booster built for **Rob Run**. Everything you need to squeeze out more frames is in one place: one big **BOOST** button for a quick start, and five tabs (Graphics, CPU, Memory, Network, Advanced) for fine-tuning. The interface is a frameless glass window with a violet gradient theme, a blurred background and smooth animations.
+**FPS BOOST STU** is a free FPS booster and game optimizer for **Rob Run** on Windows 10 / 11. FPS boost, lag reduction, ping and RAM cleanup settings for Rob Run are collected in one window: one big **BOOST** button for a quick start, and five tabs (Graphics, CPU, Memory, Network, Advanced) for fine-tuning. The interface is a frameless glass window with a violet gradient theme, a blurred background and smooth animations.
 
 > <img src="assets/icons/warning.svg" width="18" align="absmiddle" alt=""/> **Early preview:** the app is under active development. Features are being added and wired up step by step, so some controls may not be functional yet.
 
@@ -123,17 +123,6 @@ FPS-BOOST-STU/
 
 ---
 
-## <img src="assets/icons/map.svg" width="26" align="absmiddle" alt=""/> Roadmap
-
-- [x] Glass interface with animations
-- [x] Six tabs: Home, Graphics, CPU, Memory, Network, Advanced
-- [x] Single-file portable release
-- [ ] Real FPS / CPU / temperature monitoring
-- [ ] Applying the tweaks to the system
-- [ ] Game profiles and saved settings
-
----
-
 ## <img src="assets/icons/file-text.svg" width="26" align="absmiddle" alt=""/> License
 
 Distributed under the **MIT** license. See [LICENSE](LICENSE).
@@ -143,5 +132,7 @@ Distributed under the **MIT** license. See [LICENSE](LICENSE).
 Made with <img src="assets/icons/heart.svg" width="16" align="absmiddle" alt=""/> by [slavicNoCheater2](https://github.com/slavicNoCheater2)
 
 <img src="assets/icons/star.svg" width="16" align="absmiddle" alt=""/> Star the repo if you like it!
+
+<sub>Keywords: FPS Boost for Rob Run, Rob Run FPS booster, Rob Run optimizer, Rob Run lag fix, Rob Run low FPS fix, Roblox Rob Run FPS boost, game booster for Windows, FPS booster for PC, free FPS boost</sub>
 
 </div>
