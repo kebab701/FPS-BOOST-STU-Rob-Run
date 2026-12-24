@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src="assets/logo.png" alt="FPS BOOST STU logo" width="140"/>
-
 # <img src="assets/icons/bolt.svg" width="34" align="absmiddle" alt=""/> FPS BOOST STU
 
 ### Glass-style FPS booster interface for **Rob Run**
@@ -99,7 +97,7 @@ dotnet run                             # run in development
 dotnet publish -c Release -o publish   # single-file exe
 ```
 
-Requires the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0). More details in [docs/BUILD.md](docs/BUILD.md).
+Requires the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0).
 
 ---
 
@@ -107,21 +105,17 @@ Requires the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0). Mor
 
 ```text
 FPS-BOOST-STU/
-├── assets/                 # logo and SVG icons
+├── assets/                 # SVG icons
 ├── docs/
-│   ├── screenshots/        # UI screenshots (one per tab)
-│   ├── ARCHITECTURE.md     # how the app is built
-│   └── BUILD.md            # build & publish guide
+│   └── screenshots/        # UI screenshots (one per tab)
 ├── tools/
 │   └── take-screenshots.ps1  # auto screenshots of every tab
 ├── .github/
-│   └── ISSUE_TEMPLATE/     # bug & feature templates
+│   └── workflows/          # CI build
 ├── App.xaml / App.xaml.cs
 ├── MainWindow.xaml         # layout, styles, gradient
 ├── MainWindow.xaml.cs      # window logic, pages, animations
 ├── FPSBoostSTU.csproj
-├── CHANGELOG.md
-├── CONTRIBUTING.md
 └── LICENSE
 ```
 
@@ -137,10 +131,6 @@ FPS-BOOST-STU/
 - [ ] Settings and profiles
 
 ---
-
-## <img src="assets/icons/users.svg" width="26" align="absmiddle" alt=""/> Contributing
-
-Pull requests are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 
 ## <img src="assets/icons/file-text.svg" width="26" align="absmiddle" alt=""/> License
 
