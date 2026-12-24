@@ -6,6 +6,5 @@ publish/
 *.suo
 build.log
 *.zip
-.github/workflows/
 .postman/
 postman/
