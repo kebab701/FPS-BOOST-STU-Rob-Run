@@ -106,7 +106,6 @@ FPS-BOOST-STU/
 ├── tools/
 │   └── take-screenshots.ps1  # auto screenshots of every tab
 ├── .github/
-│   ├── workflows/build.yml # CI build on every push
 │   └── ISSUE_TEMPLATE/     # bug & feature templates
 ├── App.xaml / App.xaml.cs
 ├── MainWindow.xaml         # layout, styles, gradient
