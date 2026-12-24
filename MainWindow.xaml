@@ -1,4 +1,4 @@
-<Window x:Class="FPSBoostSTU.MainWindow"
+﻿<Window x:Class="FPSBoostSTU.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="FPS BOOST STU" Height="640" Width="1000"
@@ -15,7 +15,6 @@
                       UseAeroCaptionButtons="False"/>
     </WindowChrome.WindowChrome>
 
-    <!-- Анимация появления окна -->
     <Window.Triggers>
         <EventTrigger RoutedEvent="Window.Loaded">
             <BeginStoryboard>
@@ -49,7 +48,6 @@
 
         <CubicEase x:Key="EaseOut" EasingMode="EaseOut"/>
 
-        <!-- Window caption buttons -->
         <Style x:Key="CaptionButton" TargetType="Button">
             <Setter Property="Width" Value="46"/>
             <Setter Property="Height" Value="36"/>
@@ -122,7 +120,6 @@
             </Setter>
         </Style>
 
-        <!-- Card -->
         <Style x:Key="Card" TargetType="Border">
             <Setter Property="Background" Value="#22FFFFFF"/>
             <Setter Property="BorderBrush" Value="#33FFFFFF"/>
@@ -138,7 +135,6 @@
             </Style.Triggers>
         </Style>
 
-        <!-- Sidebar tabs -->
         <Style x:Key="TabButton" TargetType="RadioButton">
             <Setter Property="Foreground" Value="#DDFFFFFF"/>
             <Setter Property="FontSize" Value="14"/>
@@ -224,7 +220,6 @@
             </Setter>
         </Style>
 
-        <!-- Toggle switch -->
         <Style x:Key="ToggleSwitch" TargetType="CheckBox">
             <Setter Property="Foreground" Value="White"/>
             <Setter Property="FontSize" Value="14"/>
@@ -294,7 +289,6 @@
             </Setter>
         </Style>
 
-        <!-- Slider -->
         <Style x:Key="SliderFill" TargetType="RepeatButton">
             <Setter Property="Focusable" Value="False"/>
             <Setter Property="Template">
@@ -384,7 +378,6 @@
             </Setter>
         </Style>
 
-        <!-- Action button -->
         <Style x:Key="ActionButton" TargetType="Button">
             <Setter Property="Foreground" Value="White"/>
             <Setter Property="FontSize" Value="13"/>
@@ -445,7 +438,6 @@
             </Setter>
         </Style>
 
-        <!-- Big BOOST button -->
         <Style x:Key="BoostButton" TargetType="Button">
             <Setter Property="Foreground" Value="White"/>
             <Setter Property="FontSize" Value="26"/>
@@ -506,7 +498,6 @@
             </Setter>
         </Style>
 
-        <!-- Progress bar -->
         <Style x:Key="GlassProgress" TargetType="ProgressBar">
             <Setter Property="Height" Value="8"/>
             <Setter Property="Template">
@@ -526,7 +517,6 @@
             </Setter>
         </Style>
 
-        <!-- Custom scrollbar thumb -->
         <Style x:Key="ScrollThumb" TargetType="Thumb">
             <Setter Property="MinHeight" Value="36"/>
             <Setter Property="Template">
@@ -539,7 +529,6 @@
                                     <DropShadowEffect x:Name="thGlow" Color="#FF6BE0" BlurRadius="10" ShadowDepth="0" Opacity="0.55"/>
                                 </Border.Effect>
                             </Border>
-                            <!-- glossy highlight -->
                             <Border x:Name="shine" Width="2" HorizontalAlignment="Center" VerticalAlignment="Stretch"
                                     Margin="0,4" CornerRadius="1" Background="#66FFFFFF" IsHitTestVisible="False"/>
                         </Grid>
@@ -572,7 +561,6 @@
             </Setter>
         </Style>
 
-        <!-- Custom vertical scrollbar -->
         <Style TargetType="ScrollBar">
             <Setter Property="Width" Value="16"/>
             <Setter Property="Margin" Value="4,0,0,0"/>
@@ -653,7 +641,6 @@
                     </Rectangle.Fill>
                 </Rectangle>
 
-                <!-- Breathing pink glow -->
                 <Rectangle IsHitTestVisible="False">
                     <Rectangle.Fill>
                         <RadialGradientBrush Center="0.95,1.0" GradientOrigin="0.95,1.0" RadiusX="0.75" RadiusY="0.9">
@@ -674,7 +661,6 @@
                     </Rectangle.Triggers>
                 </Rectangle>
 
-                <!-- Breathing blue glow -->
                 <Rectangle IsHitTestVisible="False">
                     <Rectangle.Fill>
                         <RadialGradientBrush Center="0.0,0.95" GradientOrigin="0.0,0.95" RadiusX="0.6" RadiusY="0.7">
@@ -717,7 +703,6 @@
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
 
-                    <!-- Title bar -->
                     <Grid Grid.Row="0" Background="#18FFFFFF"
                           MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
                         <TextBlock Text="FPS BOOST STU" Foreground="White" FontSize="13"
@@ -737,7 +722,6 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
 
-                        <!-- Sidebar -->
                         <Border Grid.Column="0" Background="#1A000000" BorderBrush="#22FFFFFF" BorderThickness="0,0,1,0">
                             <DockPanel Margin="12,16">
                                 <StackPanel x:Name="Logo" DockPanel.Dock="Top" Margin="8,0,0,18">
@@ -765,7 +749,6 @@
                             </DockPanel>
                         </Border>
 
-                        <!-- Home -->
                         <Grid x:Name="HomePanel" Grid.Column="1" Margin="28,22">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
@@ -782,7 +765,6 @@
                             <StackPanel Grid.Row="1" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
                             <StackPanel VerticalAlignment="Center">
                                 <Grid Width="220" Height="220" HorizontalAlignment="Center">
-                                    <!-- Pulsing glow -->
                                     <Ellipse Width="170" Height="170" Fill="{StaticResource AccentBrush}" Opacity="0.5">
                                         <Ellipse.Effect>
                                             <BlurEffect Radius="40"/>
@@ -799,7 +781,6 @@
                                         </Ellipse.Triggers>
                                     </Ellipse>
 
-                                    <!-- Rotating ring -->
                                     <Ellipse Width="196" Height="196" StrokeThickness="3" IsHitTestVisible="False"
                                              RenderTransformOrigin="0.5,0.5">
                                         <Ellipse.Stroke>
@@ -823,7 +804,6 @@
                                              Width="260" Minimum="0" Maximum="100" Value="0"/>
                             </StackPanel>
 
-                            <!-- Detected PC components (revealed after analysis) -->
                             <Border x:Name="ComponentsHost" Width="0" Opacity="0" ClipToBounds="True"
                                     HorizontalAlignment="Left" VerticalAlignment="Center">
                                 <Border Style="{StaticResource Card}" Width="340" Margin="24,0,0,0" Padding="18,14,18,8">
@@ -856,7 +836,6 @@
                             </UniformGrid>
                         </Grid>
 
-                        <!-- Other tabs (built from code) -->
                         <ScrollViewer x:Name="PageScroll" Grid.Column="1" Visibility="Collapsed"
                                       VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
                                       Padding="0,0,6,0" Margin="28,22,22,22"/>

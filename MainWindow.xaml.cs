@@ -11,7 +11,6 @@ using System.Windows.Threading;
 
 namespace FPSBoostSTU;
 
-// UI element definition (all elements are decorative, no real logic)
 public record ItemDef(string Kind, string Text, double Min = 0, double Max = 100, double Value = 50, string Unit = "", bool On = false)
 {
     public static ItemDef Toggle(string text, bool on = false) => new("toggle", text, On: on);
@@ -31,7 +30,7 @@ public partial class MainWindow : Window
 
         _pages = new[]
         {
-            new StackPanel(), // Home uses its own panel
+            new StackPanel(),
             BuildPage("Graphics", "Graphics settings for maximum FPS",
                 ("Quality", new[]
                 {
@@ -125,7 +124,6 @@ public partial class MainWindow : Window
 
         InitSmoothScroll();
 
-        // Icons for the left menu tabs (Segoe MDL2 Assets glyphs)
         string[] tabIcons = { "\uE80F", "\uE7F4", "\uE950", "\uE964", "\uE968", "\uE713" };
         foreach (var child in TabsPanel.Children)
         {
@@ -150,10 +148,8 @@ public partial class MainWindow : Window
         };
     }
 
-    // ---------- Animation helpers ----------
     private static void AnimateIn(UIElement el, int delayMs, int durMs = 450)
     {
-        // Stop any previous animation first so quick tab switching never leaves stale state
         el.BeginAnimation(OpacityProperty, null);
         if (el.RenderTransform is TranslateTransform old) old.BeginAnimation(TranslateTransform.YProperty, null);
 
@@ -169,7 +165,6 @@ public partial class MainWindow : Window
         tt.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(18, 0, dur) { BeginTime = begin, EasingFunction = ease });
     }
 
-    // Reset elements to their final visible state and cancel running animations
     private static void ResetAnim(UIElementCollection children)
     {
         foreach (UIElement child in children)
@@ -222,14 +217,12 @@ public partial class MainWindow : Window
         timer.Start();
     }
 
-    // ---------- Tabs ----------
     private void Tab_Checked(object sender, RoutedEventArgs e)
     {
         if (_pages == null || sender is not RadioButton rb) return;
         ShowTab(int.Parse((string)rb.Tag));
     }
 
-    // ---------- Smooth mouse-wheel scrolling ----------
     private readonly DispatcherTimer _scrollTimer = new() { Interval = TimeSpan.FromMilliseconds(15) };
     private double _scrollTarget;
 
@@ -263,7 +256,6 @@ public partial class MainWindow : Window
         if (_pages == null) return;
         _scrollTimer.Stop();
 
-        // Cancel animations of all pages (fast tab switching)
         ResetAnim(HomePanel.Children);
         foreach (var p in _pages) ResetAnim(p.Children);
 
@@ -283,7 +275,6 @@ public partial class MainWindow : Window
         }
     }
 
-    // ---------- Page builder ----------
     private StackPanel BuildPage(string title, string subtitle, params (string Title, ItemDef[] Items)[] sections)
     {
         var page = new StackPanel();
@@ -374,9 +365,6 @@ public partial class MainWindow : Window
         return panel;
     }
 
-    // ---------- REAL: temp files cleanup ----------
-    // Deletes files from the current user's %TEMP% that are not in use and were not modified in the last hour.
-    // Skips the ".net" folder (single-file app extraction cache) so the running app is never affected.
     private static (int Files, long Bytes) CleanTempFiles()
     {
         int files = 0;
@@ -395,7 +383,7 @@ public partial class MainWindow : Window
                 try
                 {
                     var attr = File.GetAttributes(entry);
-                    if ((attr & FileAttributes.ReparsePoint) != 0) continue; // never follow links
+                    if ((attr & FileAttributes.ReparsePoint) != 0) continue;
                     if ((attr & FileAttributes.Directory) != 0)
                     {
                         if (isRoot && Path.GetFileName(entry).Equals(".net", StringComparison.OrdinalIgnoreCase)) continue;
@@ -419,7 +407,7 @@ public partial class MainWindow : Window
                         bytes += len;
                     }
                 }
-                catch { /* file in use or access denied - skip */ }
+                catch { }
             }
         }
 
@@ -469,7 +457,6 @@ public partial class MainWindow : Window
         return button;
     }
 
-    // ---------- BOOST button (fake optimization) ----------
     private void Boost_Click(object sender, RoutedEventArgs e)
     {
         if (_busy) return;
@@ -515,7 +502,6 @@ public partial class MainWindow : Window
         }, EaseInOut);
     }
 
-    // ---------- Step 1: analyze the PC ----------
     private bool _analyzed;
 
     private void StartAnalyze()
@@ -583,7 +569,6 @@ public partial class MainWindow : Window
             i++;
         }
 
-        // Optimization tips based on the detected hardware
         TipsList.Children.Clear();
         string Get(string label) => info.FirstOrDefault(x => x.Label == label).Value ?? "";
         var tips = new List<(string Icon, string Text)>();
@@ -637,11 +622,9 @@ public partial class MainWindow : Window
         }
         static string Or(string s) => string.IsNullOrWhiteSpace(s) ? "Unknown" : s;
 
-        // CPU
         string cpu = Reg(@"HARDWARE\DESCRIPTION\System\CentralProcessor\0", "ProcessorNameString");
         cpu = Or(cpu) + $" ({Environment.ProcessorCount} threads)";
 
-        // GPU
         string gpu = "";
         for (int i = 0; i < 10 && gpu == ""; i++)
         {
@@ -650,11 +633,9 @@ public partial class MainWindow : Window
                 gpu = d;
         }
 
-        // RAM
         double ramGb = GC.GetGCMemoryInfo().TotalAvailableMemoryBytes / 1024.0 / 1024 / 1024;
         string ram = ramGb > 0 ? $"{Math.Round(ramGb)} GB" : "Unknown";
 
-        // Storage
         string storage = "Unknown";
         try
         {
@@ -667,11 +648,9 @@ public partial class MainWindow : Window
         }
         catch { }
 
-        // Motherboard
         string board = (Reg(@"HARDWARE\DESCRIPTION\System\BIOS", "BaseBoardManufacturer") + " " +
                         Reg(@"HARDWARE\DESCRIPTION\System\BIOS", "BaseBoardProduct")).Trim();
 
-        // Display
         var dpi = VisualTreeHelper.GetDpi(this);
         string display = $"{(int)(SystemParameters.PrimaryScreenWidth * dpi.DpiScaleX)} × {(int)(SystemParameters.PrimaryScreenHeight * dpi.DpiScaleY)}";
 
@@ -687,7 +666,6 @@ public partial class MainWindow : Window
         };
     }
 
-    // ---------- Window ----------
     private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
     {
         if (e.ClickCount == 2)
@@ -722,7 +700,6 @@ public partial class MainWindow : Window
         RootGrid.RenderTransform = new ScaleTransform(1, 1);
     }
 
-    // ---- Minimize: shrinks, slides down towards the taskbar and fades ----
     private void Minimize_Click(object sender, RoutedEventArgs e)
     {
         if (_winAnim) return;
@@ -745,7 +722,6 @@ public partial class MainWindow : Window
         RootGrid.BeginAnimation(OpacityProperty, fade);
     }
 
-    // Smooth rise from the taskbar when the window is restored
     private void PlayRestoreAnimation()
     {
         RootGrid.RenderTransformOrigin = new Point(0.5, 1);
@@ -761,8 +737,6 @@ public partial class MainWindow : Window
         RootGrid.BeginAnimation(OpacityProperty, fade);
     }
 
-    // Animates RootGrid between two screen rectangles purely with GPU transforms (no relayout -> smooth).
-    // The element's own box is `box`; it is animated from `fromRect` to `toRect` (both in screen DIPs).
     private void AnimateRect(Rect box, Rect fromRect, Rect toRect, int ms, IEasingFunction ease, double fromOpacity, double toOpacity, Action done)
     {
         _winAnim = true;
@@ -795,17 +769,15 @@ public partial class MainWindow : Window
 
         if (WindowState == WindowState.Normal)
         {
-            // Expand: switch to maximized instantly, then grow the content from the old window rect
             var old = new Rect(Left, Top, ActualWidth, ActualHeight);
             _normalBounds = old;
-            WindowState = WindowState.Maximized; // StateChanged sets Margin = 8
+            WindowState = WindowState.Maximized;
             UpdateLayout();
             AnimateRect(wa, old, wa, 420, new ExponentialEase { EasingMode = EasingMode.EaseOut, Exponent = 6 },
                 0.6, 1, ResetRootTransform);
         }
         else
         {
-            // Shrink: animate the content down to the restore rect, then switch the window state
             var target = _normalBounds.Width > 0 ? _normalBounds : RestoreBounds;
             AnimateRect(wa, wa, target, 340, new CubicEase { EasingMode = EasingMode.EaseInOut },
                 1, 0.8, () =>
@@ -821,7 +793,6 @@ public partial class MainWindow : Window
         }
     }
 
-    // ---- Close: window shrinks slightly, lifts up and fades out ----
     private bool _closing;
 
     private void Close_Click(object sender, RoutedEventArgs e)
@@ -856,7 +827,6 @@ public partial class MainWindow : Window
         _prevState = WindowState;
     }
 
-    // ---- Glass effect: blur behind the window ----
     private void Window_SourceInitialized(object? sender, EventArgs e)
     {
         var hwnd = new WindowInteropHelper(this).Handle;
@@ -867,7 +837,7 @@ public partial class MainWindow : Window
     {
         var accent = new AccentPolicy
         {
-            AccentState = 3, // ACCENT_ENABLE_BLURBEHIND
+            AccentState = 3,
             AccentFlags = 0,
             GradientColor = 0
         };
@@ -878,7 +848,7 @@ public partial class MainWindow : Window
             Marshal.StructureToPtr(accent, ptr, false);
             var data = new WindowCompositionAttributeData
             {
-                Attribute = 19, // WCA_ACCENT_POLICY
+                Attribute = 19,
                 Data = ptr,
                 SizeOfData = size
             };

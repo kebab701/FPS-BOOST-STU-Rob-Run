@@ -31,9 +31,9 @@
 
 ## <img src="assets/icons/info.svg" width="26" align="absmiddle" alt=""/> About
 
-**FPS BOOST STU** is a modern desktop app with a stunning frameless glass window, a violet gradient theme, a blurred background and smooth animations everywhere.
+**FPS BOOST STU** is a Windows FPS booster built for **Rob Run**. Everything you need to squeeze out more frames is in one place: one big **BOOST** button for a quick start, and five tabs (Graphics, CPU, Memory, Network, Advanced) for fine-tuning. The interface is a frameless glass window with a violet gradient theme, a blurred background and smooth animations.
 
-> <img src="assets/icons/warning.svg" width="18" align="absmiddle" alt=""/> **Current state:** this is a UI shell. All controls are decorative (fake) and do not change anything in your system yet.
+> <img src="assets/icons/warning.svg" width="18" align="absmiddle" alt=""/> **Early preview:** the app is under active development. Features are being added and wired up step by step, so some controls may not be functional yet.
 
 <div align="center">
   <img src="docs/screenshots/home.png" alt="Home screen" width="860"/>
@@ -46,13 +46,15 @@
 
 | | Feature | Description |
 |---|---|---|
-| <img src="assets/icons/window.svg" width="22" alt=""/> | **Glass window** | Frameless window with blur-behind effect and a custom title bar |
-| <img src="assets/icons/rocket.svg" width="22" alt=""/> | **BOOST button** | Big animated button with rotating ring, pulse and fake progress |
-| <img src="assets/icons/chart.svg" width="22" alt=""/> | **Live stats** | Smooth count-up for FPS / CPU / Temperature cards |
-| <img src="assets/icons/sliders.svg" width="22" alt=""/> | **Controls** | Animated toggles, sliders and action buttons |
-| <img src="assets/icons/film.svg" width="22" alt=""/> | **Animations** | Window fade-in, cascade element appearance on every tab switch |
-| <img src="assets/icons/compass.svg" width="22" alt=""/> | **6 tabs** | Home, Graphics, CPU, Memory, Network, Advanced |
-| <img src="assets/icons/package.svg" width="22" alt=""/> | **Portable** | Single `.exe`, no .NET installation required |
+| <img src="assets/icons/rocket.svg" width="22" alt=""/> | **One-click BOOST** | Big BOOST button with an animated ring, pulse and a progress bar |
+| <img src="assets/icons/chart.svg" width="22" alt=""/> | **Stats dashboard** | FPS, CPU load and temperature cards with smooth count-up numbers |
+| <img src="assets/icons/gamepad.svg" width="22" alt=""/> | **Graphics tuning** | Minimal graphics, shadows, particles, textures, anti-aliasing, V-Sync, render distance, resolution scale and FPS limit (30-360) |
+| <img src="assets/icons/cpu.svg" width="22" alt=""/> | **CPU tuning** | Game process priority, Game mode, core parking, maximum performance, thread priority and number of cores for the game |
+| <img src="assets/icons/memory.svg" width="22" alt=""/> | **Memory tools** | Auto RAM cleaner with a threshold, memory compression, RAM allocated to the game, cache and temp file cleanup |
+| <img src="assets/icons/network.svg" width="22" alt=""/> | **Network tools** | Ping reducer, DNS optimization, Nagle's algorithm, game traffic priority, packet priority, buffer size, ping test and DNS flush |
+| <img src="assets/icons/settings.svg" width="22" alt=""/> | **App settings** | Launch with the game, FPS overlay, sound notifications, minimize to tray, window opacity and stats refresh rate |
+| <img src="assets/icons/window.svg" width="22" alt=""/> | **Glass UI** | Frameless window, blur-behind effect, custom title bar and animated tabs, toggles and sliders |
+| <img src="assets/icons/package.svg" width="22" alt=""/> | **Portable** | Single `.exe`, no installation and no .NET required |
 
 ---
 
@@ -123,12 +125,12 @@ FPS-BOOST-STU/
 
 ## <img src="assets/icons/map.svg" width="26" align="absmiddle" alt=""/> Roadmap
 
-- [x] Glass UI shell with animations
-- [x] Six tabs with toggles, sliders and buttons
-- [x] Single-file release build
-- [ ] Real system monitoring (FPS / CPU / temperature)
-- [ ] Working optimization tweaks
-- [ ] Settings and profiles
+- [x] Glass interface with animations
+- [x] Six tabs: Home, Graphics, CPU, Memory, Network, Advanced
+- [x] Single-file portable release
+- [ ] Real FPS / CPU / temperature monitoring
+- [ ] Applying the tweaks to the system
+- [ ] Game profiles and saved settings
 
 ---
 
