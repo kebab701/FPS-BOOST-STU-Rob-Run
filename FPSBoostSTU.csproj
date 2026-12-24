@@ -14,6 +14,8 @@
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
     <DebugType>none</DebugType>
+    <Product>FPS BOOST STU for Rob Run (Steam)</Product>
+    <Description>FPS booster made only for the game Rob Run on Steam. Not intended for any other game.</Description>
   </PropertyGroup>
 
 

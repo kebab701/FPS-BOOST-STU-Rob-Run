@@ -1,7 +1,4 @@
-# Takes clean screenshots of every tab of FPS BOOST STU into docs/screenshots.
-# The app is shown over a neutral dark-violet backdrop, so the user's desktop is never visible.
-# Usage: powershell -ExecutionPolicy Bypass -File tools\take-screenshots.ps1
-Add-Type -AssemblyName System.Drawing, System.Windows.Forms, UIAutomationClient, UIAutomationTypes
+﻿Add-Type -AssemblyName System.Drawing, System.Windows.Forms, UIAutomationClient, UIAutomationTypes
 Add-Type -Name M -Namespace W -MemberDefinition '
 [DllImport("user32.dll")] public static extern void mouse_event(int f,int x,int y,int d,int e);
 [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
@@ -12,7 +9,6 @@ $exe  = Join-Path $root 'publish\FPS BOOST STU.exe'
 $out  = Join-Path $root 'docs\screenshots'
 New-Item -ItemType Directory -Force $out | Out-Null
 
-# --- backdrop: full-screen window with a plain gradient, covers the desktop ---
 $screen = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
 $back = New-Object System.Windows.Forms.Form
 $back.FormBorderStyle = 'None'
@@ -30,14 +26,12 @@ $back.Add_Paint({
 $back.Show()
 [System.Windows.Forms.Application]::DoEvents()
 
-# --- start the app on top of the backdrop ---
 $p = Start-Process $exe -PassThru
 Start-Sleep 5
 $win = [System.Windows.Automation.AutomationElement]::RootElement.FindFirst(
   'Children',
   (New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ProcessIdProperty, $p.Id)))
 $hwnd = [IntPtr]$win.Current.NativeWindowHandle
-# HWND_TOPMOST = -1, SWP_NOMOVE|SWP_NOSIZE = 3
 [W.M]::SetWindowPos($hwnd, [IntPtr](-1), 0, 0, 0, 0, 3) | Out-Null
 [W.M]::SetForegroundWindow($hwnd) | Out-Null
 Start-Sleep 1
@@ -61,7 +55,6 @@ foreach ($t in $tabs) {
     [W.M]::mouse_event(2,0,0,0,0); [W.M]::mouse_event(4,0,0,0,0)
     Start-Sleep -Milliseconds 1800
   }
-  # park the mouse on the backdrop (outside the app window)
   [System.Windows.Forms.Cursor]::Position = New-Object System.Drawing.Point(2,2)
   Start-Sleep -Milliseconds 400
   Shot ($t.ToLower())
